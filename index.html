@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our 1st Anniversary 💕</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffd6e7, #ffeef5, #ffe0ec);
+      background-size: 300% 300%;
+      animation: gradientShift 12s ease infinite;
+      overflow-x: hidden;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Floating background hearts */
+    .bg-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .bg-heart {
+      position: absolute;
+      bottom: -40px;
+      color: rgba(255, 120, 160, 0.35);
+      animation: rise linear infinite;
+    }
+
+    @keyframes rise {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* ====== ENVELOPE SCREEN ====== */
+    .envelope-screen {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 440px;
+      height: 300px;
+      cursor: pointer;
+      transition: transform 0.4s ease;
+      animation: gentleFloat 3s ease-in-out infinite;
+      max-width: 90vw;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .envelope-wrapper:hover { transform: scale(1.04); }
+
+    .envelope {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: #f8a5c2;
+      border-radius: 0 0 14px 14px;
+      box-shadow: 0 16px 40px rgba(214, 51, 132, 0.3);
+      overflow: hidden;
+    }
+
+    .envelope::before,
+    .envelope::after {
+      content: "";
+      position: absolute;
+      width: 0;
+      height: 0;
+      border-style: solid;
+    }
+
+    .envelope::before {
+      top: 0;
+      left: 0;
+      border-width: 150px 220px 0 220px;
+      border-color: #ff8fb1 transparent transparent transparent;
+      z-index: 3;
+      transform-origin: top;
+      transition: transform 0.8s ease;
+    }
+
+    .envelope::after {
+      bottom: 0;
+      left: 0;
+      border-width: 0 220px 150px 220px;
+      border-color: transparent transparent #f48fb1 transparent;
+      z-index: 1;
+    }
+
+    .seal {
+      position: absolute;
+      top: 105px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 40px;
+      z-index: 4;
+      transition: opacity 0.4s ease;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+    }
+
+    .letter {
+      position: absolute;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      width: 380px;
+      max-width: 80vw;
+      height: 250px;
+      background: white;
+      border-radius: 14px;
+      padding: 20px;
+      z-index: 2;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+      transition: transform 0.8s ease, opacity 0.8s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .letter p {
+      color: #d63384;
+      font-size: 1.6rem;
+      font-family: 'Dancing Script', cursive;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .open-text {
+      margin-top: 70px;
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: #c2185b;
+      animation: pulse 1.6s ease-in-out infinite;
+      text-shadow: 0 2px 6px rgba(255,255,255,0.6);
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.65; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.06); }
+    }
+
+    .opened .envelope::before { transform: rotateX(180deg); }
+    .opened .seal { opacity: 0; }
+    .opened .letter { transform: translateX(-50%) translateY(-200px); }
+
+    /* ====== STEP CARDS ====== */
+    .steps-screen {
+      display: none;
+      min-height: 100vh;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .steps-screen.show { display: flex; }
+
+    .card {
+      display: none;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(6px);
+      border-radius: 24px;
+      padding: 40px 30px;
+      max-width: 460px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 18px 45px rgba(214,51,132,0.25);
+      animation: fadeIn 0.7s ease;
+    }
+
+    .card.active { display: block; }
+
+    .card .icon { font-size: 3.4rem; margin-bottom: 14px; }
+
+    .card .label {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.1rem;
+      color: #c2185b;
+      margin-bottom: 8px;
+    }
+
+    .card .value {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #7a2950;
+      margin-bottom: 8px;
+    }
+
+    .card .sub {
+      font-size: 1rem;
+      font-weight: 300;
+      color: #9a4a6a;
+      line-height: 1.6;
+    }
+
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 22px 0 18px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ffc1d6;
+      transition: all 0.3s ease;
+    }
+
+    .dot.active { background: #ff4d88; transform: scale(1.3); }
+
+    button {
+      border: none;
+      padding: 14px 34px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.3s ease;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+    }
+
+    button:hover { transform: scale(1.05); }
+
+    .next-btn { background: #ff4d88; color: white; }
+    .next-btn:hover { background: #ff2d70; }
+
+    /* Yes / No question card */
+    .buttons-area {
+      position: relative;
+      width: 100%;
+      height: 130px;
+      margin-top: 10px;
+    }
+
+    #yesBtn {
+      background: #ff4d88;
+      color: white;
+      position: absolute;
+      left: 25%;
+      top: 40px;
+    }
+
+    #yesBtn:hover { background: #ff2d70; }
+
+    #noBtn {
+      background: #ffffff;
+      color: #d63384;
+      border: 2px solid #ff8fb1;
+      position: absolute;
+      left: 55%;
+      top: 40px;
+    }
+
+    .final-screen {
+      display: none;
+      min-height: 100vh;
+      flex-direction: column;
+      align-items: center;
+      padding: 60px 20px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .final-screen.show { display: flex; }
+
+    .final-screen h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 3rem;
+      color: #c2185b;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .final-screen .subtitle {
+      color: #7a2950;
+      font-size: 1.1rem;
+      margin-bottom: 36px;
+      text-align: center;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      max-width: 640px;
+      width: 100%;
+      margin-bottom: 40px;
+    }
+
+    .gallery img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 4px solid #fff;
+      box-shadow: 0 8px 20px rgba(214,51,132,0.25);
+      transition: transform 0.3s ease;
+    }
+
+    .gallery img:hover { transform: scale(1.06) rotate(-1.5deg); }
+
+    .message-box {
+      background: rgba(255,255,255,0.9);
+      border-radius: 24px;
+      padding: 36px 30px;
+      max-width: 560px;
+      width: 100%;
+      box-shadow: 0 18px 45px rgba(214,51,132,0.22);
+      text-align: center;
+    }
+
+    .message-box h3 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2rem;
+      color: #c2185b;
+      margin-bottom: 16px;
+    }
+
+    .message-box p {
+      color: #7a2950;
+      font-size: 1.1rem;
+      line-height: 1.9;
+      font-weight: 300;
+    }
+
+    .signature {
+      margin-top: 24px;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.8rem;
+      color: #d63384;
+    }
+
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 50;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 24px;
+      animation: floatUp 3s linear forwards;
+      opacity: 0.9;
+    }
+
+    .music-btn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      width: 46px;
+      height: 46px;
+      padding: 0;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.8);
+      font-size: 1.2rem;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 0.9; }
+      100% { transform: translateY(-220px) scale(1.6); opacity: 0; }
+    }
+
+    @media (max-width: 600px) {
+      .envelope-wrapper { width: 340px; height: 240px; }
+      .envelope::before { border-width: 120px 170px 0 170px; }
+      .envelope::after { border-width: 0 170px 120px 170px; }
+      .seal { top: 82px; font-size: 32px; }
+      .letter { width: 290px; height: 200px; }
+      .letter p { font-size: 1.3rem; }
+      .open-text { font-size: 2rem; margin-top: 60px; }
+      .card .label { font-size: 1.7rem; }
+      .final-screen h2 { font-size: 2.2rem; }
+      .gallery { grid-template-columns: repeat(2, 1fr); }
+      #yesBtn { left: 12%; }
+      #noBtn { left: 58%; }
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="bgMusic" loop>
+    <source src="music/Video Project 10.mp3" type="audio/mpeg">
+  </audio>
+  <button class="music-btn" id="musicBtn" title="Play music">🎵</button>
+
+  <div class="bg-hearts" id="bgHearts"></div>
+
+  <!-- ===== SCREEN 1: ENVELOPE ===== -->
+  <div class="envelope-screen" id="envelopeScreen">
+    <div class="envelope-wrapper" id="envelopeWrapper">
+      <div class="envelope"></div>
+      <div class="seal">❤️</div>
+      <div class="letter">
+        <p>For my love 💌<br />A little surprise awaits...</p>
+      </div>
+    </div>
+    <div class="open-text">Open Me 💕</div>
+  </div>
+
+  <!-- ===== SCREEN 2: STEP CARDS ===== -->
+  <div class="steps-screen" id="stepsScreen">
+
+    <!-- Card 1: Invitation question -->
+    <div class="card active" data-step="0">
+      <div class="icon">💖</div>
+      <div class="label">My Love...</div>
+      <div class="value">Happy Anniversary Baby kowch! <3 </div>
+      <div class="sub">I have something planned just for us </div>
+      <div class="buttons-area" id="buttonsArea">
+        <button id="yesBtn">Yes 💖</button>
+        <button id="noBtn">No</button>
+      </div>
+    </div>
+
+    <!-- Card 2: WHEN (Date) -->
+    <div class="card" data-step="1">
+      <div class="icon">📅</div>
+      <div class="label">When</div>
+      <div class="value">Saturday, June 27, 2026</div>
+      <div class="sub">Our special day — exactly one year of us 💗</div>
+      <div class="dots"></div>
+      <button class="next-btn">Next ➝</button>
+    </div>
+
+    <!-- Card 3: TIME -->
+    <div class="card" data-step="2">
+      <div class="icon">⏰</div>
+      <div class="label">Time</div>
+      <div class="value">12:00pm in the Afternoon</div>
+      <div class="sub">Be ready, I'll come pick you up </div>
+      <div class="dots"></div>
+      <button class="next-btn">Next ➝</button>
+    </div>
+
+    <!-- Card 4: PLACE -->
+    <div class="card" data-step="3">
+      <div class="icon">📍</div>
+      <div class="label">Place</div>
+      <div class="value">Savanno? siguro haha</div>
+      <div class="sub"> yum</div>
+      <div class="dots"></div>
+      <button class="next-btn">Next ➝</button>
+    </div>
+
+    <!-- Card 5: DRESS / NOTE -->
+    <div class="card" data-step="4">
+      <div class="icon">👗</div>
+      <div class="label">A Little Note</div>
+      <div class="value">Wear something pretty </div>
+      <div class="sub">But honestly, you're beautiful in anything </div>
+      <div class="dots"></div>
+      <button class="next-btn">See My Surprise 💝</button>
+    </div>
+
+  </div>
+
+  <!-- ===== SCREEN 3: FINAL (gallery + message) ===== -->
+  <div class="final-screen" id="finalScreen">
+    <h2>Happy 1st Anniversary 💕</h2>
+    <p class="subtitle">A year of us, captured in little moments...</p>
+
+    <div class="gallery">
+      <!-- Replace these src links with YOUR photos -->
+      <img src="images/8afb03a3-ad71-40f6-a021-f2aa6e755a25.jpg" alt="us 1">
+      <img src="images/25395a75-4ae1-4e28-9a8d-8ab9c3a51bcf.jpg" alt="us 2">
+      <img src="images/a9c75a5b-502b-4255-b89a-c8dee2c16acb.jpg" alt="us 3">
+      <img src="images/WIN_20260304_16_56_32_Pro.jpg" alt="us 4">
+      <img src="images/655846265_1687369942250952_477418870121668698_n.jpg" alt="us 5">
+      <img src="images/518773572_1492014378453177_8126920810383802767_n.jpg" alt="us 6">
+    </div>
+
+    <div class="message-box">
+      <h3>Here's my  short message for you 💌</h3>
+      <p> From the first day I met you until now, you've made my life brighter than I ever imagined. 
+        This past year with you has truly been the happiest year of my life. 
+        Every moment we've shared, whether it was a big adventure or just a simple conversation, has become a memory I'll always treasure.
+
+      Thank you for your love, your patience, your understanding, and your beautiful smile that I fall for every single day. 
+      Thank you for always being there for me, for supporting me during my good days and even during the times when I wasn't at my best. 
+      You make me feel loved in ways I never thought possible, and I'm so grateful to have you by my side.
+        <br /><br />
+        As we celebrate our first anniversary, I just want you to know how proud I am of everything we've been through together. 
+        We've laughed, learned, grown, and created so many beautiful memories, and I wouldn't trade any of them for anything in the world.
+        Here's to many more anniversaries, more adventures, more random dates, and a lifetime of making unforgettable memories together.
+         No matter what the future brings, I hope we'll continue to choose each other every single day.
+
+         Happy 1st Anniversary, my love. ❤️ Thank you for being the best part of my life. I love you. 🥰
+      </p>
+      <div class="signature"></div>
+    </div>
+  </div>
+
+  <div class="hearts" id="hearts"></div>
+
+  <script>
+    const envelopeScreen = document.getElementById("envelopeScreen");
+    const envelopeWrapper = document.getElementById("envelopeWrapper");
+    const stepsScreen = document.getElementById("stepsScreen");
+    const finalScreen = document.getElementById("finalScreen");
+    const cards = document.querySelectorAll(".card");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const buttonsArea = document.getElementById("buttonsArea");
+    const hearts = document.getElementById("hearts");
+    const bgMusic = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+
+    let currentStep = 0;
+    const totalSteps = cards.length;
+
+    // Build dot indicators on each card
+    document.querySelectorAll(".dots").forEach(dotContainer => {
+      for (let i = 1; i < totalSteps; i++) { // steps 1..4 have dots
+        const d = document.createElement("div");
+        d.className = "dot";
+        dotContainer.appendChild(d);
+      }
+    });
+
+    function updateDots() {
+      document.querySelectorAll(".card .dots").forEach(container => {
+        container.querySelectorAll(".dot").forEach((dot, i) => {
+          dot.classList.toggle("active", (i + 1) === currentStep);
+        });
+      });
+    }
+
+    function showStep(step) {
+      cards.forEach(c => c.classList.remove("active"));
+      cards[step].classList.add("active");
+      currentStep = step;
+      updateDots();
+    }
+
+    // Background floating hearts
+    const bgHearts = document.getElementById("bgHearts");
+    const heartEmojis = ["💕", "💗", "💖", "🌸", "💝"];
+    for (let i = 0; i < 18; i++) {
+      const h = document.createElement("div");
+      h.classList.add("bg-heart");
+      h.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+      h.style.left = Math.random() * 100 + "vw";
+      h.style.fontSize = (16 + Math.random() * 26) + "px";
+      h.style.animationDuration = (7 + Math.random() * 8) + "s";
+      h.style.animationDelay = (Math.random() * 8) + "s";
+      bgHearts.appendChild(h);
+    }
+
+    // Music toggle
+    let playing = false;
+    musicBtn.addEventListener("click", () => {
+      if (playing) { bgMusic.pause(); musicBtn.textContent = "🔇"; }
+      else { bgMusic.play().catch(()=>{}); musicBtn.textContent = "🎵"; }
+      playing = !playing;
+    });
+
+    // Open envelope
+    envelopeWrapper.addEventListener("click", () => {
+      envelopeWrapper.classList.add("opened");
+      if (!playing) {
+        bgMusic.play().then(() => { playing = true; musicBtn.textContent = "🎵"; }).catch(()=>{});
+      }
+      setTimeout(() => {
+        envelopeScreen.style.display = "none";
+        stepsScreen.classList.add("show");
+      }, 900);
+    });
+
+    // No button dodge + shrink
+    function moveNoButton() {
+      const areaRect = buttonsArea.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+      const maxX = areaRect.width - btnRect.width;
+      const maxY = areaRect.height - btnRect.height;
+      noBtn.style.left = Math.max(0, Math.floor(Math.random() * maxX)) + "px";
+      noBtn.style.top = Math.max(0, Math.floor(Math.random() * maxY)) + "px";
+    }
+    let noScale = 1;
+    function dodge() {
+      moveNoButton();
+      noScale = Math.max(0.5, noScale - 0.08);
+      noBtn.style.transform = `scale(${noScale})`;
+    }
+    noBtn.addEventListener("mouseenter", dodge);
+    noBtn.addEventListener("click", (e) => { e.preventDefault(); dodge(); });
+
+    // Yes -> go to next step (the WHEN card)
+    yesBtn.addEventListener("click", () => {
+      launchHearts();
+      showStep(1);
+    });
+
+    // Next buttons
+    document.querySelectorAll(".next-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (currentStep < totalSteps - 1) {
+          showStep(currentStep + 1);
+        } else {
+          // last card -> go to final screen
+          stepsScreen.classList.remove("show");
+          finalScreen.classList.add("show");
+          launchHearts();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+    });
+
+    // Confetti hearts
+    function launchHearts() {
+      for (let i = 0; i < 35; i++) setTimeout(createHeart, i * 90);
+    }
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      const emojis = ["💖", "💕", "💗", "🌹", "💝"];
+      heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.top = Math.random() * 100 + "vh";
+      heart.style.fontSize = 18 + Math.random() * 28 + "px";
+      hearts.appendChild(heart);
+      setTimeout(() => heart.remove(), 3000);
+    }
+  </script>
+</body>
+</html>
